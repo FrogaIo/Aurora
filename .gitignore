@@ -2,6 +2,8 @@
 # Edit at https://www.toptal.com/developers/gitignore?templates=go,python,visualstudiocode,vim,react,macos,windows,archlinuxpackages,linux,c++
 
 ### ArchLinuxPackages ###
+*.session
+**/*.session
 *.tar
 *.tar.*
 *.jar
@@ -12,6 +14,7 @@
 *.log
 *.log.*
 *.sig
+
 
 pkg/
 src/
@@ -237,6 +240,7 @@ celerybeat.pid
 *.sage.py
 
 # Environments
+.session
 .env
 .venv
 env/
@@ -366,3 +370,5 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/go,python,visualstudiocode,vim,react,macos,windows,archlinuxpackages,linux,c++
+*.env
+backend/vpn.json

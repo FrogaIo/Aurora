@@ -16,14 +16,14 @@
     "application/json"
   ],
   "paths": {
-    "/v1/contacts": {
+    "/v1/delete_priority_channels": {
       "post": {
-        "operationId": "ApiService_CreateContact",
+        "operationId": "ApiService_DeletePriorityChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1CreateContactResponse"
+              "$ref": "#/definitions/v1DeletePriorityChannelResponse"
             }
           },
           "default": {
@@ -39,7 +39,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1CreateContactRequest"
+              "$ref": "#/definitions/v1DeletePriorityChannelRequest"
             }
           }
         ],
@@ -48,113 +48,14 @@
         ]
       }
     },
-    "/v1/contacts/{groupId}": {
-      "get": {
-        "operationId": "ApiService_GetAllContactsByGroupID",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1GetAllContactsByGroupIDResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "groupId",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "format": "int64"
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/contacts/{id}": {
-      "delete": {
-        "operationId": "ApiService_DeleteContact",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1DeleteContactResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "format": "int64"
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      },
-      "patch": {
-        "operationId": "ApiService_UpdateContact",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1UpdateContactResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "format": "int64"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/ApiServiceUpdateContactBody"
-            }
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/groups": {
+    "/v1/get_all_parsing_channels": {
       "post": {
-        "operationId": "ApiService_CreateGroup",
+        "operationId": "ApiService_GetAllParsingChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1CreateGroupResponse"
+              "$ref": "#/definitions/v1GetAllParsingChannelsResponse"
             }
           },
           "default": {
@@ -170,7 +71,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1CreateGroupRequest"
+              "$ref": "#/definitions/v1GetAllParsingChannelsRequest"
             }
           }
         ],
@@ -179,14 +80,14 @@
         ]
       }
     },
-    "/v1/groups/delete": {
+    "/v1/get_recommendated_posts": {
       "post": {
-        "operationId": "ApiService_DeleteGroup",
+        "operationId": "ApiService_GetRecommendatedPosts",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1DeleteGroupResponse"
+              "$ref": "#/definitions/v1GetRecommendatedPostsResponse"
             }
           },
           "default": {
@@ -202,39 +103,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1DeleteGroupRequest"
-            }
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/groups/update": {
-      "post": {
-        "operationId": "ApiService_UpdateGroup",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1UpdateGroupResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/v1UpdateGroupRequest"
+              "$ref": "#/definitions/v1GetRecommendatedPostsRequest"
             }
           }
         ],
@@ -307,14 +176,14 @@
         ]
       }
     },
-    "/v1/notifications": {
+    "/v1/set_priority_channels": {
       "post": {
-        "operationId": "ApiService_CreateNotification",
+        "operationId": "ApiService_SetPriorityChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1CreateNotificationResponse"
+              "$ref": "#/definitions/v1SetPriorityChannelsResponse"
             }
           },
           "default": {
@@ -330,103 +199,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1CreateNotificationRequest"
-            }
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/notifications/send": {
-      "post": {
-        "operationId": "ApiService_SendNotification",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1SendNotificationResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/v1SendNotificationRequest"
-            }
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/notifications/update": {
-      "post": {
-        "operationId": "ApiService_UpdateNotification",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1UpdateNotificationResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/v1UpdateNotificationRequest"
-            }
-          }
-        ],
-        "tags": [
-          "ApiService"
-        ]
-      }
-    },
-    "/v1/register": {
-      "post": {
-        "operationId": "ApiService_Register",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v1RegisterResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/v1RegisterRequest"
+              "$ref": "#/definitions/v1SetPriorityChannelsRequest"
             }
           }
         ],
@@ -437,14 +210,6 @@
     }
   },
   "definitions": {
-    "ApiServiceUpdateContactBody": {
-      "type": "object",
-      "properties": {
-        "email": {
-          "type": "string"
-        }
-      }
-    },
     "protobufAny": {
       "type": "object",
       "properties": {
@@ -473,130 +238,73 @@
         }
       }
     },
-    "v1Contact": {
+    "v1Cursor": {
       "type": "object",
       "properties": {
+        "score": {
+          "type": "string",
+          "format": "int64"
+        },
         "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "email": {
           "type": "string"
         }
       }
     },
-    "v1CreateContactRequest": {
+    "v1DeletePriorityChannelRequest": {
       "type": "object",
       "properties": {
-        "email": {
-          "type": "string"
-        },
-        "groupId": {
-          "type": "string",
-          "format": "int64"
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
-    "v1CreateContactResponse": {
+    "v1DeletePriorityChannelResponse": {
+      "type": "object"
+    },
+    "v1GetAllParsingChannelsRequest": {
+      "type": "object"
+    },
+    "v1GetAllParsingChannelsResponse": {
       "type": "object",
       "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
-    "v1CreateGroupRequest": {
+    "v1GetRecommendatedPostsRequest": {
       "type": "object",
       "properties": {
-        "name": {
-          "type": "string"
+        "cursor": {
+          "$ref": "#/definitions/v1Cursor"
         }
       }
     },
-    "v1CreateGroupResponse": {
+    "v1GetRecommendatedPostsResponse": {
       "type": "object",
       "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "Name": {
-          "type": "string"
-        }
-      }
-    },
-    "v1CreateNotificationRequest": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "text": {
-          "type": "string"
-        },
-        "groupId": {
-          "type": "string",
-          "format": "int64"
-        }
-      }
-    },
-    "v1CreateNotificationResponse": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "title": {
-          "type": "string"
-        },
-        "text": {
-          "type": "string"
-        }
-      }
-    },
-    "v1DeleteContactResponse": {
-      "type": "object",
-      "properties": {
-        "success": {
-          "type": "boolean"
-        }
-      }
-    },
-    "v1DeleteGroupRequest": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        }
-      }
-    },
-    "v1DeleteGroupResponse": {
-      "type": "object",
-      "properties": {
-        "success": {
-          "type": "boolean"
-        }
-      }
-    },
-    "v1GetAllContactsByGroupIDResponse": {
-      "type": "object",
-      "properties": {
-        "contacts": {
+        "posts": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/v1Contact"
+            "$ref": "#/definitions/v1Post"
           }
+        },
+        "nextCursor": {
+          "$ref": "#/definitions/v1Cursor"
         }
       }
     },
     "v1IsAdminRequest": {
       "type": "object",
       "properties": {
-        "userId": {
+        "telegramId": {
           "type": "string",
           "format": "int64"
         }
@@ -613,15 +321,25 @@
     "v1LoginRequest": {
       "type": "object",
       "properties": {
-        "email": {
+        "telegramId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "username": {
           "type": "string"
         },
-        "password": {
+        "firstName": {
           "type": "string"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "isAdmin": {
+          "type": "boolean"
         },
         "appId": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "format": "int64"
         }
       }
     },
@@ -633,101 +351,56 @@
         }
       }
     },
-    "v1RegisterRequest": {
+    "v1Post": {
       "type": "object",
       "properties": {
-        "email": {
+        "stocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Stock"
+          }
+        },
+        "postText": {
           "type": "string"
         },
-        "password": {
+        "postUri": {
           "type": "string"
         },
-        "isAdmin": {
-          "type": "boolean"
-        }
-      }
-    },
-    "v1RegisterResponse": {
-      "type": "object",
-      "properties": {
-        "userId": {
+        "channelUsername": {
+          "type": "string"
+        },
+        "reasoning": {
+          "type": "string"
+        },
+        "date": {
           "type": "string",
-          "format": "int64"
+          "format": "date-time"
         }
       }
     },
-    "v1SendNotificationRequest": {
+    "v1SetPriorityChannelsRequest": {
       "type": "object",
       "properties": {
-        "notificationId": {
-          "type": "string",
-          "format": "int64"
-        },
-        "groupId": {
-          "type": "string",
-          "format": "int64"
+        "priorityChannels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
-    "v1SendNotificationResponse": {
+    "v1SetPriorityChannelsResponse": {
+      "type": "object"
+    },
+    "v1Stock": {
       "type": "object",
       "properties": {
-        "eventId": {
+        "stockName": {
           "type": "string"
         },
-        "status": {
+        "side": {
           "type": "string"
-        }
-      }
-    },
-    "v1UpdateContactResponse": {
-      "type": "object",
-      "properties": {
-        "success": {
-          "type": "boolean"
-        }
-      }
-    },
-    "v1UpdateGroupRequest": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "name": {
-          "type": "string"
-        }
-      }
-    },
-    "v1UpdateGroupResponse": {
-      "type": "object",
-      "properties": {
-        "success": {
-          "type": "boolean"
-        }
-      }
-    },
-    "v1UpdateNotificationRequest": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "title": {
-          "type": "string"
-        },
-        "text": {
-          "type": "string"
-        }
-      }
-    },
-    "v1UpdateNotificationResponse": {
-      "type": "object",
-      "properties": {
-        "success": {
-          "type": "boolean"
         }
       }
     }

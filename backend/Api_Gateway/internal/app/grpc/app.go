@@ -5,10 +5,14 @@ import (
 	authinterceptor "API_Service/internal/grpc/AuthInterceptor"
 	"API_Service/internal/services"
 	"fmt"
-	"log"
+	"github.com/grpc-ecosystem/go-grpc-prometheus"
+	"log/slog"
 	"net"
+	"strconv"
 
-	ssov1 "github.com/dima11223432/protos/gen/go/sso"
+	ssov1 "github.com/dima11223432/Aurora_SSO_Protos/api/gen/v1"
+	recv1 "github.com/dima11223432/recommendationService_protos/api/gen/v1"
+
 	"github.com/sirupsen/logrus"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -16,31 +20,39 @@ import (
 )
 
 type App struct {
-	log  *logrus.Entry
+	log  *slog.Logger
 	gRPC *grpc.Server
 	port int
 }
 
-func New(api grpcAuth.API, port int, logger *logrus.Entry, jwtSecret string, publicRoutes []string) *App {
+func New(port int, logger *slog.Logger, jwtSecret string, publicRoutes []string) *App {
+	AuthInterceptor := authinterceptor.NewAuthInterceptor(authinterceptor.AuthConfig{JwtSecret: jwtSecret, PublicRoutes: publicRoutes})
+
 	gRPCServer := grpc.NewServer(
 		grpc.UnaryInterceptor(
-			authinterceptor.AuthInterceptor(authinterceptor.AuthConfig{
-				JwtSecret:    jwtSecret,
-				PublicRoutes: publicRoutes,
-			}),
+			AuthInterceptor.SetAuthInterceptor(),
 		),
 	)
 	authConn, err := grpc.NewClient(":44044", grpc.WithTransportCredentials(insecure.NewCredentials()))
 
 	if err != nil {
-		log.Fatalf("cant connect to authService: %v", err)
+		logrus.Fatalf("cant connect to authService: %v", err)
 	}
-	authClient := ssov1.NewAuthClient(authConn)
-	authService := services.NewAuthService(authClient)
+	authClient := ssov1.NewAuthServiceClient(authConn)
+	authService := services.NewAuthService(logger, authClient, AuthInterceptor)
 
-	grpcAuth.RegisterGrpcServer(gRPCServer, api, authService)
+	recsConn, err := grpc.NewClient(":44040", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		logger.Error("cant connect to recommendationService: %v", err)
+	}
+	recsClient := recv1.NewRecommendationServiceClient(recsConn)
+	recommendationService := services.NewRecommendationService(recsClient, logger, AuthInterceptor)
+
+	grpcAuth.RegisterGrpcServer(gRPCServer, authService, recommendationService)
 	reflection.Register(gRPCServer)
-	logger.Infof("gRPC server initialized on port %d", port)
+	logger.Info("gRPC server initialized", slog.String("gRPC_Port", strconv.Itoa(port)))
+
+	grpc_prometheus.Register(gRPCServer)
 
 	return &App{
 		log:  logger,
@@ -50,23 +62,23 @@ func New(api grpcAuth.API, port int, logger *logrus.Entry, jwtSecret string, pub
 }
 
 func (a *App) MustRun() {
-	a.log.Infof("Starting gRPC server on port %d...", a.port)
+	a.log.Info("Starting gRPC server on port %d...", a.port)
 	if err := a.Run(); err != nil {
-		a.log.Fatalf("gRPC server failed to start: %v", err)
+		a.log.Error("gRPC server failed to start: %v", err)
 	}
 }
 
 func (a *App) Run() error {
 	listener, err := net.Listen("tcp", fmt.Sprintf(":%d", a.port))
 	if err != nil {
-		a.log.Errorf("Failed to listen on port %d: %v", a.port, err)
+		a.log.Error("Failed to listen on port %d: %v", a.port, err)
 		return err
 	}
 
-	a.log.Infof("gRPC server listening on %s", listener.Addr().String())
+	a.log.Info("gRPC server listening on ", slog.String("addr", listener.Addr().String()))
 
 	if err := a.gRPC.Serve(listener); err != nil {
-		a.log.Errorf("gRPC server stopped with error: %v", err)
+		a.log.Error("gRPC server stopped with error: %v", err)
 		return err
 	}
 
