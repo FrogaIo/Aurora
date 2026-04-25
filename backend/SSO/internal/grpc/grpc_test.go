@@ -45,7 +45,7 @@ func (s *AuthServerTestSuite) TestSetPriorityChannels_ConflictMapping() {
 	s.authMock.AssertExpectations(s.T())
 }
 
-func (s *AuthServerTestSuite) TestDeletePriorityChannels_Success() {
+func (s *AuthServerTestSuite) TestDeletePriorityChannels_SuccessReturnsEmptyResponse() {
 	userID := int64(1)
 	channels := []string{"channel1", "channel2"}
 
@@ -59,11 +59,11 @@ func (s *AuthServerTestSuite) TestDeletePriorityChannels_Success() {
 	resp, err := s.server.DeletePriorityChannels(context.Background(), req)
 
 	s.NoError(err)
-	s.NotNil(resp)
+	s.Equal(&ssov1.DeletePriorityChannelsResponse{}, resp)
 	s.authMock.AssertExpectations(s.T())
 }
 
-func (s *AuthServerTestSuite) TestDeletePriorityChannels_Failure() {
+func (s *AuthServerTestSuite) TestDeletePriorityChannels_ServiceErrorPropagates() {
 	userID := int64(1)
 	channels := []string{"channel1", "channel2"}
 
@@ -74,9 +74,11 @@ func (s *AuthServerTestSuite) TestDeletePriorityChannels_Failure() {
 		UserId:            userID,
 		ChannelsUsernames: channels,
 	}
-	_, err := s.server.DeletePriorityChannels(context.Background(), req)
+	resp, err := s.server.DeletePriorityChannels(context.Background(), req)
 
+	s.Nil(resp)
 	s.Error(err)
+	s.ErrorIs(err, storage.ErrChannelNotFound)
 	s.authMock.AssertExpectations(s.T())
 }
 
