@@ -9,6 +9,8 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type AuthServerTestSuite struct {
@@ -21,6 +23,28 @@ func (s *AuthServerTestSuite) SetupTest() {
 	s.authMock = new(GrpcAuthMock)
 	s.server = grpcauth.NewServerAPI(s.authMock)
 }
+
+func (s *AuthServerTestSuite) TestSetPriorityChannels_ConflictMapping() {
+	userID := int64(1)
+	channels := []string{"channel1"}
+
+	s.authMock.On("SetPriorityChannels", mock.Anything, userID, channels).
+		Return(storage.ErrChannelNotFound).Once()
+
+	req := &ssov1.SetPriorityChannelsRequest{
+		UserId:            userID,
+		ChannelsUsernames: channels,
+	}
+
+	resp, err := s.server.SetPriorityChannels(context.Background(), req)
+
+	s.Nil(resp)
+	s.Error(err)
+	s.Equal(codes.AlreadyExists, status.Code(err))
+	s.Equal("channel already exists", status.Convert(err).Message())
+	s.authMock.AssertExpectations(s.T())
+}
+
 func (s *AuthServerTestSuite) TestDeletePriorityChannels_Success() {
 	userID := int64(1)
 	channels := []string{"channel1", "channel2"}
