@@ -82,6 +82,44 @@ func (s *AuthServerTestSuite) TestDeletePriorityChannels_ServiceErrorPropagates(
 	s.authMock.AssertExpectations(s.T())
 }
 
+func (s *AuthServerTestSuite) TestSetPriorityChannels_EmptySlice_NoPanic() {
+	userID := int64(1)
+	channels := []string{}
+
+	s.authMock.On("SetPriorityChannels", mock.Anything, userID, channels).
+		Return(nil).Once()
+
+	req := &ssov1.SetPriorityChannelsRequest{
+		UserId:            userID,
+		ChannelsUsernames: channels,
+	}
+
+	resp, err := s.server.SetPriorityChannels(context.Background(), req)
+
+	s.NoError(err)
+	s.Equal(&ssov1.SetPriorityChannelsResponse{}, resp)
+	s.authMock.AssertExpectations(s.T())
+}
+
+func (s *AuthServerTestSuite) TestDeletePriorityChannels_EmptySlice_NoPanic() {
+	userID := int64(1)
+	channels := []string{}
+
+	s.authMock.On("DeletePriorityChannels", mock.Anything, userID, channels).
+		Return(nil).Once()
+
+	req := &ssov1.DeletePriorityChannelsRequest{
+		UserId:            userID,
+		ChannelsUsernames: channels,
+	}
+
+	resp, err := s.server.DeletePriorityChannels(context.Background(), req)
+
+	s.NoError(err)
+	s.Equal(&ssov1.DeletePriorityChannelsResponse{}, resp)
+	s.authMock.AssertExpectations(s.T())
+}
+
 func TestAuthServer(t *testing.T) {
 	suite.Run(t, new(AuthServerTestSuite))
 }
